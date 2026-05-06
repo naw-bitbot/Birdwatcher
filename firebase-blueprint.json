@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "Sighting": {
+      "title": "Sighting",
+      "description": "A bird sighting report by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "birdName": { "type": "string" },
+        "count": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "birdName", "count", "createdAt"]
+    },
+    "BirdImage": {
+      "title": "BirdImage",
+      "description": "A generated bird image",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["imageUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/sightings/{sightingId}": {
+      "schema": { "$ref": "Sighting" },
+      "description": "User reported bird sightings"
+    },
+    "/birdImages/{birdId}": {
+      "schema": { "$ref": "BirdImage" },
+      "description": "Generated images for birds"
+    }
+  }
+}

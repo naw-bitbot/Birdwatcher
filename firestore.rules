@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} { 
+      allow read, write: if false; 
+    }
+
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    function isValidSighting(data) {
+      return data.keys().hasAll(['userId', 'birdName', 'count', 'createdAt']) &&
+             data.keys().size() == 4 &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.birdName is string && data.birdName.size() > 0 && data.birdName.size() <= 100 &&
+             data.count is number && data.count > 0 && data.count <= 10000 &&
+             data.createdAt == request.time;
+    }
+
+    match /sightings/{sightingId} {
+      allow list: if resource.data.count > 0;
+      allow get: if resource.data.count > 0;
+      
+      allow create: if isValidId(sightingId) && isValidSighting(incoming());
+      
+      allow update, delete: if false;
+    }
+
+    function isValidBirdImage(data) {
+      return data.keys().hasAll(['imageUrl', 'createdAt']) &&
+             data.keys().size() == 2 &&
+             data.imageUrl is string && data.imageUrl.size() <= 1040000 &&
+             data.createdAt == request.time;
+    }
+
+    match /birdImages/{birdId} {
+      allow read: if true;
+      allow create: if isValidId(birdId) && isValidBirdImage(incoming());
+      allow update: if false;
+    }
+  }
+}

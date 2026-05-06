@@ -1,0 +1,6 @@
+{
+  "name": "birdwatcher.uk",
+  "description": "An engaging platform for teenagers to discover UK garden birds, learn conservation tips, report sightings, and view community bird maps.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

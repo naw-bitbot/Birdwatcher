@@ -2,7 +2,7 @@ import React from 'react';
 import { Bird } from '../data/birds';
 import { HelpCircle, Utensils, Home, Ruler, Loader2, Feather } from 'lucide-react';
 
-export default function BirdCard({ bird }: { key?: string | number, bird: Bird }) {
+export default function BirdCard({ bird }: { key?: React.Key; bird: Bird }) {
   return (
     <div className="flip-card w-full aspect-[3/4] sm:aspect-[4/5] cursor-pointer group">
       <div className="flip-card-inner w-full h-full relative rounded-3xl shadow-sm hover:shadow-xl">

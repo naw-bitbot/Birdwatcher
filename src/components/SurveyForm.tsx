@@ -13,10 +13,18 @@ export default function SurveyForm() {
   const [anonUserId, setAnonUserId] = useState<string>("");
 
   useEffect(() => {
-    let uid = localStorage.getItem('anonUserId');
+    let uid = '';
+    try {
+      uid = localStorage.getItem('anonUserId') || '';
+    } catch (e) {
+      console.warn('localStorage not available', e);
+    }
+    
     if (!uid) {
       uid = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : Math.random().toString(36).substring(2, 15);
-      localStorage.setItem('anonUserId', uid);
+      try {
+        localStorage.setItem('anonUserId', uid);
+      } catch (e) {}
     }
     setAnonUserId(uid);
   }, []);

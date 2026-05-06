@@ -6,6 +6,14 @@
     <title>birdwatcher.uk</title>
   </head>
   <body>
+    <script>
+      window.addEventListener('error', function(event) {
+        document.body.innerHTML += '<div style="color:red;padding:20px;z-index:9999;position:absolute;background:white"><h1>Early Error</h1><p>' + (event.message || 'Script error') + '</p><pre>' + (event.error ? event.error.stack : '') + '</pre></div>';
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        document.body.innerHTML += '<div style="color:red;padding:20px;z-index:9999;position:absolute;background:white"><h1>Early Promise Rejection</h1><p>' + event.reason + '</p></div>';
+      });
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

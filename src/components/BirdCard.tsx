@@ -1,6 +1,6 @@
 import React from 'react';
 import { Bird } from '../data/birds';
-import { HelpCircle, Utensils, Home, Ruler, Loader2, Feather, Leaf } from 'lucide-react';
+import { HelpCircle, Utensils, Home, Ruler, Loader2, Feather } from 'lucide-react';
 
 export default function BirdCard({ bird }: { key?: string | number, bird: Bird }) {
   return (
@@ -55,16 +55,6 @@ export default function BirdCard({ bird }: { key?: string | number, bird: Bird }
                   Nesting
                 </div>
                 <p className="text-sm text-gray-700">{bird.nesting}</p>
-              </div>
-            )}
-
-            {bird.conservation && (
-              <div>
-                <div className="flex items-center gap-2 text-emerald-600 font-semibold mb-1">
-                  <Leaf size={18} />
-                  Conservation
-                </div>
-                <p className="text-sm text-gray-700">{bird.conservation}</p>
               </div>
             )}
 

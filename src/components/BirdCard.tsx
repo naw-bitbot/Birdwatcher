@@ -1,5 +1,6 @@
 import React from 'react';
 import { Bird } from '../data/birds';
+import { BIRD_IMAGES } from '../data/birdImages';
 import { HelpCircle, Utensils, Home, Ruler, Loader2, Feather } from 'lucide-react';
 
 export default function BirdCard({ bird }: { key?: React.Key; bird: Bird }) {
@@ -11,7 +12,7 @@ export default function BirdCard({ bird }: { key?: React.Key; bird: Bird }) {
         <div className="flip-card-front absolute w-full h-full rounded-3xl overflow-hidden bg-white border border-sand-200 flex flex-col">
           <div className="h-[55%] overflow-hidden relative bg-sand-100 flex items-center justify-center">
               <img 
-                src={bird.imageUrl || undefined} 
+                src={BIRD_IMAGES[bird.name] || bird.imageUrl || undefined} 
                 alt={bird.name}
                 className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 referrerPolicy="no-referrer"

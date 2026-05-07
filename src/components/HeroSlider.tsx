@@ -1,26 +1,32 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import BirdImage from './BirdImage';
-
-const SLIDER_BIRDS = [
-  { id: 'chaffinch', name: 'Chaffinch', fallbackUrl: "https://base-prod.rspb-prod.magnolia-platform.com/dam/jcr:b64b1880-150b-492f-bab3-8e518c46bfef/chaffinch_male_1200x675.jpg" },
-  { id: 'starling', name: 'Starling', fallbackUrl: "https://base-prod.rspb-prod.magnolia-platform.com/dam/jcr:4b92d211-1356-40e3-a6d3-4196d8894a58/starling.jpg" },
-  { id: 'song-thrush', name: 'Song Thrush', fallbackUrl: "https://base-prod.rspb-prod.magnolia-platform.com/dam/jcr:de5a1810-2f2b-4711-beca-637cd18d88fb/song-thrush_1200x675.jpg" }
-];
+import { COMMON_BIRDS } from '../data/birds';
+import { BIRD_IMAGES } from '../data/birdImages';
 
 export default function HeroSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % SLIDER_BIRDS.length);
-    }, 6000);
-    return () => clearInterval(timer);
+  const sliderBirds = useMemo(() => {
+    // Select 4 random birds for the slider
+    const shuffled = [...COMMON_BIRDS].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, 4).map(bird => ({
+      id: bird.id,
+      name: bird.name,
+      fallbackUrl: BIRD_IMAGES[bird.name]
+    }));
   }, []);
 
-  const next = () => setCurrentIndex((prev) => (prev + 1) % SLIDER_BIRDS.length);
-  const prev = () => setCurrentIndex((prev) => (prev - 1 + SLIDER_BIRDS.length) % SLIDER_BIRDS.length);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % sliderBirds.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [sliderBirds.length]);
+
+  const next = () => setCurrentIndex((prev) => (prev + 1) % sliderBirds.length);
+  const prev = () => setCurrentIndex((prev) => (prev - 1 + sliderBirds.length) % sliderBirds.length);
 
   return (
     <div className="relative h-[60vh] min-h-[400px] w-full overflow-hidden rounded-3xl mx-auto max-w-7xl bg-sand-100">
@@ -34,10 +40,10 @@ export default function HeroSlider() {
           className="absolute inset-0 w-full h-full"
         >
           <BirdImage 
-            birdId={SLIDER_BIRDS[currentIndex].id}
-            birdName={SLIDER_BIRDS[currentIndex].name}
-            fallbackUrl={SLIDER_BIRDS[currentIndex].fallbackUrl}
-            className="w-full h-full object-cover"
+            birdId={sliderBirds[currentIndex].id}
+            birdName={sliderBirds[currentIndex].name}
+            fallbackUrl={sliderBirds[currentIndex].fallbackUrl}
+            className="w-full h-full object-cover object-[center_30%]"
           />
         </motion.div>
       </AnimatePresence>

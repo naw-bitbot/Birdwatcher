@@ -33,10 +33,10 @@ export const BIRD_IMAGES: Record<string, string> = {
   "Kestrel": "https://base-prod.rspb-prod.magnolia-platform.com/dam/jcr:cab1704b-a31f-4f2a-8247-11ad67ec7a22/kestrel_male_1200x675.jpg",
   "Tawny Owl": "https://base-prod.rspb-prod.magnolia-platform.com/dam/jcr:7963a1d2-fabb-4fce-92eb-e52741247d92/tawny-owl.jpg",
   "Barn Owl": "https://base-prod.rspb-prod.magnolia-platform.com/dam/jcr:a85ba48c-ac86-4020-b197-680c85ba8938/barn-owl_1200x675.jpg",
-  "Woodpigeon": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Columba_palumbus_01.jpg/800px-Columba_palumbus_01.jpg",
-  "Collared Dove": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Streptopelia_decaocto_02.jpg/800px-Streptopelia_decaocto_02.jpg",
-  "Magpie": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Pica_pica_-_Bl%C3%A5vand_Naturcenter.jpg/800px-Pica_pica_-_Bl%C3%A5vand_Naturcenter.jpg",
-  "Long-tailed Tit": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Aegithalos_caudatus_2_luc_viatour.jpg/800px-Aegithalos_caudatus_2_luc_viatour.jpg",
-  "Feral Pigeon": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Feral_pigeon_in_flight.jpg/800px-Feral_pigeon_in_flight.jpg",
-  "Nuthatch": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Sitta_europaea_in_profile_%28Cropped%29.jpg/800px-Sitta_europaea_in_profile_%28Cropped%29.jpg"
+  "Woodpigeon": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Columba_palumbus_EM1B1397_%2827445478998%29.jpg/1280px-Columba_palumbus_EM1B1397_%2827445478998%29.jpg",
+  "Collared Dove": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/2022-04-06_Streptopelia_decaocto%2C_Plovdiv%2C_Bulgaria_1.jpg/1280px-2022-04-06_Streptopelia_decaocto%2C_Plovdiv%2C_Bulgaria_1.jpg",
+  "Magpie": "https://base-prod.rspb-prod.magnolia-platform.com/dam/jcr:31eb147d-841e-4c12-9f30-0bc2f0df5d20/magpie_1200x675.jpeg",
+  "Long-tailed Tit": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Long-tailed_tit_%2874940%29.jpg/1280px-Long-tailed_tit_%2874940%29.jpg",
+  "Feral Pigeon": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Columba_livia_%28Rock_Dove%2C_wild%29%2C_Duncansby_Head%2C_Caithness%2C_Scotland_1.jpg/1280px-Columba_livia_%28Rock_Dove%2C_wild%29%2C_Duncansby_Head%2C_Caithness%2C_Scotland_1.jpg",
+  "Nuthatch": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Kleiber_Sitta_europaea-0447.jpg/1280px-Kleiber_Sitta_europaea-0447.jpg"
 };

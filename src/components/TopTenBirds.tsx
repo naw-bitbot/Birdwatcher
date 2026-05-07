@@ -94,7 +94,7 @@ export default function TopTenBirds() {
                 birdId={stat.name.toLowerCase().replace(/ /g, '-')}
                 birdName={stat.name}
                 fallbackUrl={stat.imageUrl}
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover object-top"
               />
             </div>
             

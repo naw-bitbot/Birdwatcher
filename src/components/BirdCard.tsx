@@ -13,7 +13,7 @@ export default function BirdCard({ bird }: { key?: React.Key; bird: Bird }) {
               <img 
                 src={bird.imageUrl || undefined} 
                 alt={bird.name}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 referrerPolicy="no-referrer"
               />
             <div className="absolute top-4 right-4 bg-white/80 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold text-sage-600">

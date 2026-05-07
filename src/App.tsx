@@ -60,7 +60,56 @@ export default function App() {
 
       </main>
 
-      <footer className="mt-32 border-t border-sand-200 py-12 px-4 md:px-8 text-center text-gray-500">
+      <section className="max-w-5xl mx-auto px-4 md:px-8 mt-24 mb-12">
+        <div className="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-sand-200 flex flex-col items-center space-y-8 text-center">
+          <img 
+            src="/merlin-banner.png" 
+            alt="Identify the birds you see or hear with Merlin Bird ID" 
+            className="w-full h-auto rounded-2xl object-contain max-w-4xl"
+          />
+          <div className="flex flex-wrap items-center justify-center gap-6 pt-6 border-t border-sand-100 w-full">
+            <a 
+              href="https://apps.apple.com/gb/app/merlin-bird-id-by-cornell-lab/id773457673" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="transition-transform hover:-translate-y-1"
+            >
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" 
+                alt="Download on the App Store" 
+                className="h-[60px] w-auto"
+              />
+            </a>
+            <a 
+              href="https://play.google.com/store/apps/details?id=com.labs.merlinbirdid.app&pcampaignid=web_share" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="transition-transform hover:-translate-y-1"
+            >
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
+                alt="Get it on Google Play" 
+                className="h-[60px] w-auto"
+              />
+            </a>
+            <a 
+              href="https://www.rspb.org.uk" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="flex items-center gap-3 bg-white hover:bg-sand-50 text-sage-800 px-6 h-[60px] rounded-[14px] font-semibold transition-all hover:-translate-y-1 shadow-sm border border-sand-200 ml-2 md:ml-4"
+            >
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/en/1/1a/RSPB_logo_2022.svg" 
+                alt="RSPB Logo" 
+                className="h-8 w-auto"
+              />
+              <span className="text-[15px]">Visit RSPB</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-sand-200 py-12 px-4 md:px-8 text-center text-gray-500">
         <p>© {new Date().getFullYear()} UK Bird Explorer. Data and inspiration from the RSPB.</p>
       </footer>
     </div>
